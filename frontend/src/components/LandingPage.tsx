@@ -251,9 +251,9 @@ export function LandingPage({ onOpenCockpit }: LandingPageProps) {
   const bayParallaxScale = useTransform(bayScroll, [0, 0.5, 1], prefersReduced ? [1, 1, 1] : [1.06, 1.02, 1.0]);
 
   useEffect(() => {
-    fetch('/api/eval-summary')
+    fetch('/eval-summary.json')
       .then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : Promise.reject()))
-      .catch(() => fetch('/eval-summary.json').then((r) => (r.ok ? r.json() : null)))
+      .catch(() => fetch('/api/eval-summary').then((r) => (r.ok ? r.json() : null)))
       .then((d) => {
         if (d && typeof d.intent_f1 === 'number') setEvalStats(d);
       })
@@ -690,38 +690,59 @@ export function LandingPage({ onOpenCockpit }: LandingPageProps) {
           </div>
         </div>
 
-        {/* Cinematic Scroll-Linked Parallax Editorial Workshop Visual */}
+        {/* Workshop Bay Capacity Matrix (replaces missing editorial photo with real operational UI) */}
         <div
           ref={bayContainerRef}
-          className="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900 aspect-[16/9] max-h-[520px] w-full"
+          className="relative rounded-xl overflow-hidden border border-slate-200/90 bg-slate-950 p-6 sm:p-8 text-white shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_32px_rgba(15,23,42,0.12)]"
         >
-          {!bayImgError ? (
-            <motion.img
-              src="/images/hero_service_bay.jpg"
-              alt="Modern multi-brand automotive dealership service bay with vehicle on hydraulic lift"
-              referrerPolicy="no-referrer"
-              onError={() => setBayImgError(true)}
-              style={{ y: bayParallaxY, scale: bayParallaxScale }}
-              className="w-full h-full object-cover will-change-transform"
-            />
-          ) : (
-            <div className="w-full h-full bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 flex items-center justify-center p-8 text-slate-300 text-sm">
-              Sharma Motors Multi-Brand Service Bay, Bengaluru
-            </div>
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
-          <div className="absolute bottom-0 inset-x-0 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
-            <div className="space-y-1 max-w-xl">
-              <p className="text-xs font-mono text-slate-300">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-slate-800/90">
+            <div className="space-y-1">
+              <p className="text-[11px] font-mono uppercase tracking-wider text-blue-400">
                 Sharma Motors Service · Bengaluru
               </p>
-              <p className="font-display text-lg sm:text-xl font-semibold leading-snug">
-                Every confirmed slot maps to a real morning, afternoon, or evening bay capacity record—never overbooked on Sundays or full shifts.
+              <p className="font-display text-lg sm:text-xl font-semibold tracking-tight text-white">
+                Every confirmed slot maps to a real morning, afternoon, or evening bay capacity record.
               </p>
             </div>
-            <span className="font-mono text-xs text-slate-300 whitespace-nowrap">
+            <span className="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg whitespace-nowrap">
               Mon–Sat · 3 Shift Windows
             </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 font-mono text-xs tabular-nums">
+            {[
+              { day: 'Thu 14 Jan', slot: 'S0114M / S0114A', morning: 'Full (0/4)', afternoon: 'Open (2/4)', evening: 'Open (3/4)', closed: false },
+              { day: 'Sun 17 Jan', slot: 'Workshop Closed', morning: 'Closed', afternoon: 'Closed', evening: 'Closed', closed: true },
+              { day: 'Mon 18 Jan', slot: 'S0118M / S0118E', morning: 'Open (3/4)', afternoon: 'Open (4/4)', evening: 'Open (1/4)', closed: false },
+            ].map((row) => (
+              <div
+                key={row.day}
+                className={`rounded-lg border p-4 space-y-3 ${
+                  row.closed
+                    ? 'bg-rose-950/25 border-rose-900/50'
+                    : 'bg-slate-900/80 border-slate-800'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-white">{row.day}</span>
+                  <span className={row.closed ? 'text-rose-400' : 'text-slate-400'}>{row.slot}</span>
+                </div>
+                <div className="space-y-1.5 text-[11px]">
+                  <div className="flex justify-between">
+                    <span className="text-slate-400">Morning (09–12)</span>
+                    <span className={row.morning.startsWith('Open') ? 'text-emerald-400' : 'text-rose-400'}>{row.morning}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-400">Afternoon (12–16)</span>
+                    <span className={row.afternoon.startsWith('Open') ? 'text-emerald-400' : 'text-rose-400'}>{row.afternoon}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-400">Evening (16–19)</span>
+                    <span className={row.evening.startsWith('Open') ? 'text-emerald-400' : 'text-rose-400'}>{row.evening}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -903,29 +924,49 @@ export function LandingPage({ onOpenCockpit }: LandingPageProps) {
             <PipelineDiagram />
           </div>
 
-          {/* Right Editorial Service Desk Photo + Closing CTA */}
+          {/* Right Advisor Evidence & Handover Card + Closing CTA */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-            <div className="flex-1 rounded-xl overflow-hidden border border-slate-200 bg-slate-900 min-h-[360px] relative">
-              {!deskImgError ? (
-                <img
-                  src="/images/dealership_service_desk.jpg"
-                  alt="Dealership service advisor reviewing incoming workshop bookings at a modern reception desk"
-                  referrerPolicy="no-referrer"
-                  onError={() => setDeskImgError(true)}
-                  className="w-full h-full object-cover lg:h-full"
-                />
-              ) : (
-                <div className="w-full h-full bg-gradient-to-br from-slate-800 to-slate-950 flex items-center justify-center p-8 text-slate-300 text-sm">
-                  Service Advisor Reception Desk
+            <div className="flex-1 rounded-xl overflow-hidden border border-slate-200/90 bg-slate-950 p-6 flex flex-col justify-between gap-5 text-white shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_32px_rgba(15,23,42,0.12)]">
+              <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-blue-400">
+                    Human-in-the-Loop Desk
+                  </p>
+                  <p className="font-display text-base font-semibold tracking-tight text-white mt-0.5">
+                    Advisor Evidence Audit
+                  </p>
                 </div>
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent" />
-              <div className="absolute bottom-0 inset-x-0 p-6 text-white space-y-1.5">
-                <p className="font-mono text-[11px] text-slate-300">Human-in-the-Loop Desk</p>
-                <p className="text-sm font-medium text-slate-100 leading-snug">
-                  Advisors see the exact highlighted message evidence behind every slot booking, escalation, and exchange lead.
-                </p>
+                <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  1-Click Handover
+                </span>
               </div>
+
+              <div className="space-y-3 text-xs">
+                <div className="rounded-lg bg-slate-900 border border-slate-800 p-3.5 space-y-2">
+                  <div className="flex items-center justify-between font-mono text-[11px] text-slate-400">
+                    <span>THREAD D004 · KA04PG1047</span>
+                    <span className="text-amber-300">Sales Chance</span>
+                  </div>
+                  <p className="text-slate-200 leading-relaxed">
+                    “Waise <mark className="bg-amber-400/25 text-amber-200 px-1 rounded">extended warranty</mark> bhi leni thi agar reasonable rate mil jaye.”
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 font-mono text-[11px] tabular-nums">
+                  <div className="rounded-lg bg-slate-900/70 border border-slate-800 p-3">
+                    <span className="text-slate-400 block">Slot Booked</span>
+                    <span className="text-emerald-400 font-semibold mt-0.5 block">S0116M · 16 Jan</span>
+                  </div>
+                  <div className="rounded-lg bg-slate-900/70 border border-slate-800 p-3">
+                    <span className="text-slate-400 block">Escalation Gate</span>
+                    <span className="text-slate-200 font-semibold mt-0.5 block">Clean · 0/3 flags</span>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-xs text-slate-300 leading-relaxed border-t border-slate-800 pt-4">
+                Advisors see the exact highlighted message evidence behind every slot booking, escalation, and exchange lead.
+              </p>
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center lg:items-start xl:items-center justify-between gap-4">
