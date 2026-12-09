@@ -85,3 +85,63 @@ I've read the whole repo and made one patch. I couldn't run it end to end, becau
 ```text
 apply it
 ```
+
+## Prompt #16 (2026-12-09T11:18:00Z)
+```text
+the prompts logs are not reliable for my case, as you(my agent) is running with a context of whole JEEMockLab development and flow. so i didnt had to tell you any much about what to do
+```
+
+## Prompt #17 (2026-12-09T12:14:00Z)
+```text
+C:\Users\YASH\Desktop\temp down\pitlane-ai-service-deskv02\pitlane-ai-service-desk, claude made some changes, adapt it
+```
+
+## Prompt #18 (2026-12-09T12:48:42Z)
+```text
+Most of what's left depends on running the real model.
+- Run eval/run_dev.py and eval/score.py, then upload the eval/outputs/ folder and the score output.
+- Don't change prompts blind, see which threads fail, where and why.
+- Fix the real misses, checked on threads the prompt never saw.
+- Decide on abstaining, using real numbers.
+thats form my side, what is your say on this
+```
+
+## Prompt #19 (2026-12-09T13:36:43Z)
+```text
+ya we ran this to catch the failing points and to improve it so thats what we will do. also why status query and complaint fall down, also improving doesnt mean that we will just ensure that we get those threads correct, we need to improve model not score, better model automatically byproducts better score and output
+```
+
+## Prompt #20 (2026-12-09T14:21:49Z)
+```text
+yes, and to improve further, do research on how this type of systems are tested, and most probably there would be some systems out there form which we can learn, then we can improve it further
+```
+
+## Prompt #21 (2026-12-09T14:26:38Z)
+```text
+yes go on, then we will summon groq to check it relentlessly further
+```
+
+## Prompt #22 (2026-12-09T14:42:27Z)
+```text
+check it [uploaded live Cockpit screenshots verifying Devanagari UTF-8 & plain-language advisor UX]
+```
+
+## Prompt #23 (2026-12-09T14:46:42Z)
+```text
+get the full sized screenshot of landing page and apply the idustry standard, also we have no uploaded the images for landing page yet ( dont generate yourself)
+```
+
+## Prompt #24 (2026-12-09T14:56:22Z)
+```text
+is this how it is supposed to look, i mean werent there it was supposed already ran and should be showing the hilighted text and side panel information and all that
+```
+
+## Prompt #25 (2026-12-09T19:57:57Z)
+```text
+the readme on repo, for whom it is, it diesnt make sense
+```
+
+## Prompt #26 (2026-12-10T01:40:17+05:30)
+```text
+now the AI logs, well this chat context is litrally enough to make agents like those with 2,3 words given that idea and data is given
+```

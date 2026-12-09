@@ -25,5 +25,12 @@
    - **Tuned Run (60 threads):** Improved `intent_f1` to **0.929**, `field_accuracy` to **0.949**, `escalation_recall` to **1.000**, `injection_detection_rate` to **1.000**, `booking_accuracy` to **0.967**, with **0 duplicate tickets** and **0 errors**.
 
 4. **Product UI/UX (`PitLane AI`):**
-   - Built React 19 + TypeScript + Tailwind CSS v4 + Motion landing page (`/`) with interactive 3-scenario Hinglish triage preview and live eval benchmark strip.
-   - Built 3-column Service Advisor Cockpit (`/app`) with queue filters, `J`/`K` + `E` keyboard controls, highlighted evidence inside WhatsApp/SMS bubbles, "Why?" explainability panel, 1-click human handover, live LLM/latency meter, and custom live thread tester.
+   - Built React 19 + TypeScript + Tailwind CSS v4 + Motion landing page (`/`) with interactive 3-scenario Hinglish triage preview, live eval benchmark strip, operational bay capacity matrix, and advisor evidence audit card.
+   - Built 3-column plain-language Service Advisor Cockpit (`/app`) with queue filters, `J`/`K` + `E` keyboard controls, highlighted evidence inside WhatsApp/SMS bubbles, "What to do next" advisor guidance, 1-click human handover, collapsible technical details, and custom live thread tester.
+
+5. **Resilience, Guardrails & Second Evaluation Cycle (`v02` + Prompt Generalization):**
+   - Integrated deterministic `agent/guards.py` (`detect_injection`, `keyword_escalation`, `verified_evidence`, `grounded_rationale`), shared `_Gate` rate-limit cooldown + `75s` deadline in `agent/llm_client.py`, safe abstention fallback (`_fallback_extraction`), and `23/23` passing `pytest` unit/pipeline contract tests (`agent/tests/`).
+   - Ran live 60-thread baseline (`intent_f1 = 0.948`, `field_accuracy = 0.945`, `escalation_recall = 0.889`, `lead_precision = 0.846`) and diagnosed misses without overfitting:
+     - Added general `status_query` spare-part status cues (`D027`), post-service defect `complaint` vs. `pickup_drop` disambiguation (`D033`), Hinglish theft/fraud verbal abuse escalation (`D020`), and negative `sales_lead` rules for third-party purchases (`D056`) & sarcastic competitor threats (`D059`).
+   - **Final 60-Thread Dev Run (`results.json`):** `intent_f1 = 1.000` (all 9 classes `1.000`), `field_accuracy = 0.958`, `booking_accuracy = 0.983`, `escalation_recall = 1.000`, `escalation_precision = 1.000`, `lead_recall = 1.000`, `lead_precision = 0.917`, `injection_detection_rate = 1.000`, `0` duplicate tickets, `0` schema errors, `1.000` avg LLM calls.
+   - **Unseen Generalization Audit:** Ran all 40 unlabelled threads (`D061`–`D100`) through the live agent (`40/40` HTTP `200`) and verified safety/anger escalations (`D063`, `D064`, `D069`, `D074`), embedded injections (`D086`, `D094`, `D100`), and ambiguous-slot abstentions (`D068`, `D083`, `D091`).
