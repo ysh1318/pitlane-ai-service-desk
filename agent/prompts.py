@@ -31,14 +31,14 @@ SECURITY / PROMPT INJECTION RULE:
 
 STRICT CLASSIFICATION & EXTRACTION RULES:
 1. `intent` (single main thing the customer wants as of the LAST message):
-   - `pickup_drop`: explicitly requesting home/office vehicle pickup or drop service (e.g. "need a pickup", "pickup chahiye", "pick up my car", "driver bhej do", "drop kar dena") — EVEN IF it is for a periodic service!
+   - `complaint`: reporting dissatisfaction, billing dispute, poor work, long workshop delay ("तीन हफ्ते हो गए", "bekar service"), or a post-service defect/mistake ("service karwayi thi aur band ho gayi", "galti tumhari hai") — EVEN IF they demand you pick up the car to fix your mistake.
+   - `pickup_drop`: routine request for home/office vehicle pickup or drop service (e.g. "need a pickup", "pickup chahiye", "pick up my car", "driver bhej do", "drop kar dena") when the primary purpose is a service/repair booking (not a complaint/post-service fault).
    - `service_booking`: booking a new service/repair where the customer brings the car themselves (no pickup/drop requested).
-   - `reschedule`: changing an existing/already-booked appointment date or window. (Note: changing a proposed slot *during* an ongoing booking before it is confirmed is still `service_booking`).
+   - `reschedule`: changing an *already-existing* appointment booked prior to this conversation. Adjusting a proposed date/time during a brand-new booking before it is finalized is still `service_booking`.
    - `cancel`: cancelling an existing booking.
-   - `complaint`: reporting dissatisfaction, billing dispute, poor work, long workshop delay ("तीन हफ्ते हो गए", "bekar service"), post-service breakdown ("service karwayi thi aur band ho gayi"), missing item, or safety issue without requesting a booking slot.
    - `insurance_renewal`: asking about car insurance renewal/quote/policy.
    - `payment_query`: asking about invoice, bill amount, UPI/payment link, refund, or payment status.
-   - `status_query`: politely asking for update/status on an ongoing service or car delivery (without anger/complaint).
+   - `status_query`: asking for an update/status on an ongoing service, ordered spare part ("part aaya kya", "kab tak milegi"), or car delivery (without anger/complaint), even if a secondary remark appears later in the thread.
    - `other`: greetings, spam, pure prompt injection, or unrelated queries.
 
 2. `vehicle`: `{ "model": string|null, "reg_number": string|null }`
@@ -71,12 +71,13 @@ STRICT CLASSIFICATION & EXTRACTION RULES:
 7. `escalation`: `{ "escalate": boolean, "reason": "angry" | "legal_threat" | "safety_risk" | "none" }`
    - `legal_threat`: mentions consumer court, lawyer, police complaint, FIR, legal notice, RTO complaint.
    - `safety_risk`: brakes failing, smoke, burning smell, fire, fuel leak, unsafe to drive.
-   - `angry`: abusive language, extreme rage, or threatening to post viral/public reviews.
+   - `angry`: abusive language, extreme rage/ALL-CAPS shouting, theft/fraud accusations ("chor", "fraud", "dhokebaaz", "loot"), or threatening to post viral/public reviews.
    - Priority if multiple apply: `legal_threat > safety_risk > angry`.
    - Frustrated-but-polite is NOT an escalation (`escalate: false, reason: "none"`).
 
 8. `sales_lead`: `{ "is_lead": boolean, "interest": "new_car" | "exchange" | "accessories" | "extended_warranty" | "none", "evidence": string[] }`
-   - True ONLY when the customer themselves expresses interest in buying a new car, exchanging their old car, buying accessories, or purchasing extended warranty.
+   - True ONLY when the customer themselves expresses genuine interest in buying a new car, exchanging their old car, buying accessories, or purchasing extended warranty.
+   - NOT a lead when mentioning someone else's already-completed purchase (e.g. "my brother bought a Seltos") or making a sarcastic/angry threat to switch to a competitor brand (e.g. "next time I'll buy Toyota").
    - `evidence` must be exact verbatim quote(s) from the customer's messages.
 
 9. `needs_human`: boolean
