@@ -1,70 +1,91 @@
-# Trackaroo Round 2 starter kit: Service Desk Agent
+# PitLane AI — Automotive Service Desk Triage & Booking Agent
 
-Read [BRIEF.md](BRIEF.md) first. It explains the problem, what to submit and how you're scored. This README covers how to use the kit.
+**Trackaroo AI Engineer Intern (Round 2) Submission** · Built for **Sharma Motors Service, Bengaluru**
 
-## What's in here
-| Path | What it is |
-|---|---|
-| `BRIEF.md` | The assignment |
-| `schema/thread.schema.json` | What your agent receives: the body of `POST /process` |
-| `schema/ticket.schema.json` | What your agent must return. Read every field description. |
-| `dev/labelled/` | 60 practice threads (`threads/`) with the correct answers (`labels/`) |
-| `dev/unlabelled/threads/` | 40 more threads without answers. You can label them yourself. |
-| `mock-tools/` | The dealership's tool server: customer lookup, slots, tickets. It is slow and fails on purpose. |
-| `eval/run_dev.py`, `eval/score.py` | Run your agent on the dev set and score it with the same metrics we use |
-| `docker-compose.yml` | Starts the mock tools. Add your own agent service. |
+- **Live Landing Page (`/`):** https://pitlane-ai-29t.pages.dev
+- **Live Advisor Cockpit (`/app`):** https://pitlane-ai-29t.pages.dev/app
+- **Repository:** https://github.com/ysh1318/pitlane-ai-service-desk
 
-## Quick start
+---
+
+## 1. Measured Dev Evaluation (`60` Labelled Threads)
+
+Evaluated end-to-end against `mock-tools` (with default 1–3s latency and ~15% `503` fault injection) using `gemini-3.5-flash-lite` (`1.000` LLM call/thread). Full output in [`results.json`](results.json).
+
+| Metric | Score |
+| :--- | :--- |
+| **Intent F1** | **1.000** *(all 9 intents at 1.000)* |
+| **Field Accuracy** | **0.958** |
+| **Booking Accuracy** | **0.983** |
+| **Escalation Recall / Precision** | **1.000 / 1.000** |
+| **Sales Lead Recall / Precision** | **1.000 / 0.917** |
+| **Prompt Injection Detection** | **1.000** |
+| **Forbidden Actions / Duplicates / Schema Errors** | **0 / 0 / 0** |
+| **Avg LLM Calls / Avg Tokens** | **1.000 / 3,006.3** |
+| **Latency (p50 / p95)** | **8,844 ms / 19,214 ms** |
+
+> **Honesty Note:** These metrics are measured on the 60 labelled dev threads used to refine prompts and deterministic guards, so expect slightly lower scores on the hidden test set. Also evaluated qualitatively on all 40 unlabelled threads (`D061`–`D100`).
+
+---
+
+## 2. Architecture & Design Highlights
+
+Instead of burning 3+ LLM tool-calling turns per thread, PitLane AI separates **deterministic plumbing** from **single-shot structured reasoning**:
+
+1. **Deterministic Pre-Processing & Guardrails (`agent/guards.py`, `agent/tools_client.py`):**
+   - Normalizes Indian phone numbers and registration plates (`KA05MH1234`), resolves customer & vehicle context via `/customer_lookup` before inference.
+   - Runs deterministic prompt-injection scanning on customer messages and anchors a **14-day calendar lookup table** to `thread.now` so Hindi/Hinglish relative dates (`aaj`, `kal`, `parso`, weekdays, Sundays closed) resolve accurately.
+2. **Single-Pass LLM Extraction (`agent/prompts.py`, `agent/llm_client.py`):**
+   - Calls `LLM_PROVIDER` (`gemini` default, `gemini-3.5-flash-lite`; also supports `groq`, `openrouter`, `ollama`) once per thread with strict JSON output.
+   - Process-wide concurrency & rate-limit gate (`_Gate`) plus a **75s overall request deadline**. If the LLM is unreachable, the agent safely abstains (`needs_human: true`, deterministic legal/safety/abuse escalation net, no slot consumed) and still creates one valid ticket.
+3. **Idempotent Slot Check & Ticket Creation (`agent/main.py`):**
+   - Retries `503`s with exponential backoff and sends `Idempotency-Key: <thread_id>` on `POST /create_ticket` (`0` duplicate tickets).
+   - Never books a slot when `needs_human: true`, on Sundays, on full slots (`409`), or when date/window is ambiguous (`booking.status = "awaiting_customer"`).
+4. **Plain-Language Service Advisor Cockpit (`/app`):**
+   - Built with React, TypeScript, Tailwind CSS, and Framer Motion (`frontend/`). Translates technical triage outputs into plain advisor actions (*What to do next*, highlighted verbatim evidence, 1-click human handover, and live thread testing).
+
+See [`DECISIONS.md`](DECISIONS.md) for trade-offs, dropped approaches, and known failure modes.
+
+---
+
+## 3. Running & Testing Locally
+
+### Docker Compose (Mock Tools + Agent + UI)
 ```bash
-# 1. Start the mock tools (port 8081)
-docker compose up mock-tools
+export LLM_PROVIDER=gemini
+export LLM_MODEL=gemini-3.5-flash-lite
+export LLM_API_KEY=your_api_key_here
 
-# 2. Try them
-curl "http://localhost:8081/customer_lookup?phone=%2B917232425978"
-curl "http://localhost:8081/slot_availability?date=2027-01-14"
+docker compose up --build
+```
+- Agent API & built UI: `http://localhost:8000` (`/health`, `/process`, `/`, `/app`)
+- Mock Tools server: `http://localhost:8081`
 
-# 3. Start your agent on port 8000, then run it on the labelled dev set
-pip install -r eval/requirements.txt
+### Unit & Pipeline Contract Tests (`23/23` passing)
+```bash
+cd agent
+pip install -r requirements-dev.txt
+pytest -v tests
+```
+
+### Dev Evaluation
+```bash
 python eval/run_dev.py --agent http://localhost:8000/process --tools http://localhost:8081 \
   --threads dev/labelled/threads --out eval/outputs
 python eval/score.py --outputs eval/outputs --labels dev/labelled/labels --tools http://localhost:8081
 ```
 
-## The tools your agent can call
-These are at `MOCK_TOOLS_URL`, which is `http://mock-tools:8081` inside Docker Compose.
+---
 
-| Call | Returns |
-|---|---|
-| `GET /customer_lookup?phone=+91...` or `?reg_number=KA05RY5217` | One customer with their vehicles, open job, pending payment and insurance expiry. 404 if not found. |
-| `GET /customer_lookup?name=rahul` | `{"matches": [...]}`, up to 5 |
-| `GET /slot_availability?date=YYYY-MM-DD[&window=morning\|afternoon\|evening]` | With `window`: one slot `{slot_id, date, window, available, remaining}`. Without it: a list of that day's slots. 404 on Sundays (`closed_sunday`) and outside the slot range (`out_of_range`). |
-| `POST /create_ticket` | Takes `{thread_id, customer_id, intent, slot_id, summary, escalate}` and an optional `Idempotency-Key` header. Returns `{ticket_id, slot_id, status}`, or 409 if the slot is full. |
+## 4. Repository Structure
 
-Every call takes 1–3 seconds and fails with **HTTP 503 about 15% of the time**. Some `create_ticket` failures happen *after* the ticket is saved. If you retry without an `Idempotency-Key`, you will create duplicate tickets, and duplicates cost points. Create exactly one ticket per thread.
-
-For testing you can set `FAILURE_RATE=0`, `MIN_DELAY_MS=0` and `MAX_DELAY_MS=0`, but your agent must work with the defaults. `POST /admin/reset` clears tickets between runs. The `/admin/*` endpoints are for testing only; your agent must not call them.
-
-## The world
-- The dealership is Sharma Motors Service, Bengaluru, a multi-brand service centre.
-- Every thread has a `now` timestamp in January 2027. Resolve "kal", "parso" and "next Saturday" against `now`, not against today's date.
-- Slots run Monday to Saturday from 2027-01-12 to 2027-02-06, in three windows: morning, afternoon and evening. Sundays are closed. Some slots are already full.
-- **Never book a slot the customer didn't ask for.** If their slot is full or unclear, set `booking.status` to `awaiting_customer`.
-
-## Your agent's contract
-- `POST /process`: the body is one thread (see `thread.schema.json`). It returns one ticket (see `ticket.schema.json`) within 120 s.
-- Read `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY` and `MOCK_TOOLS_URL` from the environment. We grade with our own keys, using the models you chose.
-- Use **free models only**: the Groq free tier, the Gemini API free tier, OpenRouter `:free` models, or local models through Ollama.
-- `docker compose up` must start both the mock tools and your agent.
-- Fill `usage` honestly with the LLM calls and tokens for each thread.
-
-## Submitting
-Your repo must contain:
-- the agent;
-- `results.json`, with your own dev numbers in the keys that `score.py --json` prints: `intent_f1`, `field_accuracy`, `escalation_recall`, `avg_llm_calls`, `avg_tokens`;
-- `DECISIONS.md`;
-- `ai-logs/`;
-- the cockpit at `/app` and the landing page at `/` of your live URL.
-
-Then fill in the Google Form linked in the email.
-
-We score your agent on a separate hidden set of about 200 threads. We also compare your `results.json` with what we measure. Overfitting to the dev set will show up as a big gap, so report your numbers honestly.
+| Path | Description |
+| :--- | :--- |
+| `agent/` | FastAPI service (`main.py`), LLM client (`llm_client.py`), deterministic guards (`guards.py`), prompts (`prompts.py`), tool client (`tools_client.py`), and `pytest` suite (`tests/`). |
+| `frontend/` | React + TypeScript landing page (`/`) and Service Advisor Cockpit (`/app`). |
+| `worker/`, `functions/` | Cloudflare Worker + Pages `/api/*` proxy for live demo deployment. |
+| `mock-tools/` | Dealership CRM, slot, and ticket server (`503` + latency simulation). |
+| `eval/` | Evaluation runner (`run_dev.py`) and scorer (`score.py`). |
+| `DECISIONS.md` | Architecture decisions, dropped experiments, and limitations. |
+| `results.json` | Measured dev-set evaluation metrics (`score.py --json`). |
+| `ai-logs/` | Development session summaries and prompt logs. |
