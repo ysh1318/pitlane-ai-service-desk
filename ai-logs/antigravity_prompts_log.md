@@ -1,5 +1,7 @@
 # Exported User Prompts & Session Log (Trackaroo Round 2 — PitLane AI)
 
+> **Context Note:** This Antigravity session continued an existing multi-week engineering workspace (used to build the candidate's prior SaaS `JEEMockLab` on React/Tailwind/Cloudflare Workers), so the agent already held the candidate's architectural conventions and deployment workflow in memory—allowing terse steering prompts alongside external Claude Code reviews.
+
 Extracted verbatim from the Antigravity session transcript (`transcript.jsonl`) covering the Trackaroo Round 2 build.
 
 ## Prompt #1 (2026-12-08T21:07:39Z)
