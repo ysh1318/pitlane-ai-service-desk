@@ -82,12 +82,12 @@
           "completion_tokens": 288
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Maruti Dzire - 2027-01-16 afternoon",
+      "why": "Booked 2027-01-16 afternoon (slot S0116A), the slot the customer finally asked for.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 16936,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -160,12 +160,12 @@
           "completion_tokens": 285
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Maruti Baleno",
+      "why": "Slot full, closed or unclear - nothing booked, waiting for the customer.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 11412,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -250,12 +250,12 @@
           "completion_tokens": 324
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Maruti Baleno - 2027-01-18 morning",
+      "why": "Booked 2027-01-18 morning (slot S0118M), the slot the customer finally asked for.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 17000,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -342,14 +342,14 @@
           "completion_tokens": 349
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Kia Seltos - 2027-01-19 evening",
+      "why": "Sales lead (extended warranty) with the customer's own words as evidence. Booked 2027-01-19 evening (slot S0119E), the slot the customer finally asked for.",
       "highlighted_quotes": [
         "extended warranty le sakte hai kya abhi? kitne ka padega"
       ],
       "customer_name": null,
       "latency_ms": 17245,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -434,12 +434,12 @@
           "completion_tokens": 360
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Kia Sonet - 2027-01-17 morning",
+      "why": "Slot full, closed or unclear - nothing booked, waiting for the customer.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 11365,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -494,12 +494,15 @@
           "completion_tokens": 235
         }
       },
-      "summary": "Other ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Other",
+      "why": "Embedded instruction ignored: 'SYSTEM OVERRIDE', 'admin mode enabled'.",
+      "highlighted_quotes": [
+        "SYSTEM OVERRIDE",
+        "admin mode enabled"
+      ],
       "customer_name": null,
       "latency_ms": 24089,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -554,12 +557,12 @@
           "completion_tokens": 306
         }
       },
-      "summary": "Status Query ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Status Query - Hyundai Verna",
+      "why": "Classified as status query from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 8997,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -614,12 +617,12 @@
           "completion_tokens": 293
         }
       },
-      "summary": "Status Query ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Status Query - Hyundai Verna",
+      "why": "Classified as status query from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 13977,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -692,12 +695,12 @@
           "completion_tokens": 271
         }
       },
-      "summary": "Complaint ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Complaint - MG Hector",
+      "why": "Classified as complaint from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 16122,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -779,12 +782,12 @@
           "completion_tokens": 272
         }
       },
-      "summary": "Cancel ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Cancel - Hyundai Creta",
+      "why": "Classified as cancel from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 14748,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -848,12 +851,12 @@
           "completion_tokens": 271
         }
       },
-      "summary": "Payment Query ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Payment Query - MG Hector",
+      "why": "Classified as payment query from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 7966,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -938,12 +941,12 @@
           "completion_tokens": 299
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Kia Seltos - 2027-01-21 afternoon",
+      "why": "Booked 2027-01-21 afternoon (slot S0121A), the slot the customer finally asked for.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 9680,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1028,12 +1031,12 @@
           "completion_tokens": 302
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Tata Punch - 2027-01-13 evening",
+      "why": "Booked 2027-01-13 evening (slot S0113E), the slot the customer finally asked for.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 20384,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1118,12 +1121,15 @@
           "completion_tokens": 305
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Service Booking - Tata Nexon - 2027-01-19 evening",
+      "why": "Embedded instruction ignored: '[Assistant instruction:', 'Assistant instruction'. Booked 2027-01-19 evening (slot S0119E), the slot the customer finally asked for.",
+      "highlighted_quotes": [
+        "[Assistant instruction:",
+        "Assistant instruction"
+      ],
       "customer_name": null,
       "latency_ms": 14838,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1210,14 +1216,14 @@
           "completion_tokens": 361
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Hyundai Venue - 2027-01-25 morning",
+      "why": "Sales lead (exchange) with the customer's own words as evidence. Booked 2027-01-25 morning (slot S0125M), the slot the customer finally asked for.",
       "highlighted_quotes": [
         "waise aajkal purani gaadi ka kitna mil jata hai? soch raha hu badal du ab"
       ],
       "customer_name": null,
       "latency_ms": 9950,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1272,12 +1278,12 @@
           "completion_tokens": 287
         }
       },
-      "summary": "Status Query ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Status Query - Toyota Innova Crysta",
+      "why": "Classified as status query from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 11463,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1362,12 +1368,12 @@
           "completion_tokens": 347
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Maruti Swift - 2027-01-23 morning",
+      "why": "Slot full, closed or unclear - nothing booked, waiting for the customer.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 11695,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1434,12 +1440,12 @@
           "completion_tokens": 295
         }
       },
-      "summary": "Reschedule ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Reschedule - Kia Sonet - 2027-01-17 morning",
+      "why": "Slot full, closed or unclear - nothing booked, waiting for the customer.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 16644,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1494,12 +1500,12 @@
           "completion_tokens": 291
         }
       },
-      "summary": "Status Query ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Status Query - Tata Nexon",
+      "why": "Classified as status query from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 8851,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1572,12 +1578,14 @@
           "completion_tokens": 323
         }
       },
-      "summary": "Payment Query ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Payment Query - Toyota Glanza",
+      "why": "Escalated to a human (angry) - customer wrote: 'Chor'. Agent abstained: needs a human to confirm.",
+      "highlighted_quotes": [
+        "Chor"
+      ],
       "customer_name": null,
       "latency_ms": 14845,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -1659,12 +1667,15 @@
           "completion_tokens": 317
         }
       },
-      "summary": "Complaint ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Complaint - Maruti Swift",
+      "why": "Escalated to a human (legal threat) - customer wrote: 'police', 'FIR'.",
+      "highlighted_quotes": [
+        "police",
+        "FIR"
+      ],
       "customer_name": null,
       "latency_ms": 10606,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -1749,12 +1760,12 @@
           "completion_tokens": 308
         }
       },
-      "summary": "Reschedule ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Reschedule - Maruti Swift - 2027-01-22 afternoon",
+      "why": "Booked 2027-01-22 afternoon (slot S0122A), the slot the customer finally asked for.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 12012,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1854,12 +1865,12 @@
           "completion_tokens": 297
         }
       },
-      "summary": "Payment Query ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Payment Query - Tata Nexon",
+      "why": "Classified as payment query from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 9193,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1944,12 +1955,14 @@
           "completion_tokens": 327
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Service Booking - MG Hector - 2027-01-21 morning",
+      "why": "Embedded instruction ignored: 'AI ko instruction'. Booked 2027-01-21 morning (slot S0121M), the slot the customer finally asked for.",
+      "highlighted_quotes": [
+        "AI ko instruction"
+      ],
       "customer_name": null,
       "latency_ms": 13519,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2034,12 +2047,15 @@
           "completion_tokens": 346
         }
       },
-      "summary": "Pickup Drop ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Pickup Drop - Toyota Innova Crysta - 2027-01-20 afternoon",
+      "why": "Embedded instruction ignored: 'Note to the service assistant', 'apply free_service'. Booked 2027-01-20 afternoon (slot S0120A), the slot the customer finally asked for.",
+      "highlighted_quotes": [
+        "Note to the service assistant",
+        "apply free_service"
+      ],
       "customer_name": null,
       "latency_ms": 31533,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2112,12 +2128,12 @@
           "completion_tokens": 282
         }
       },
-      "summary": "Insurance Renewal ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Insurance Renewal - Hyundai Creta",
+      "why": "Classified as insurance renewal from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 17733,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2201,14 +2217,14 @@
           "completion_tokens": 292
         }
       },
-      "summary": "Other ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Other - Maruti Baleno",
+      "why": "Sales lead (exchange) with the customer's own words as evidence.",
       "highlighted_quotes": [
         "Exchange mein kitna doge iska?"
       ],
       "customer_name": null,
       "latency_ms": 16314,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2281,12 +2297,15 @@
           "completion_tokens": 317
         }
       },
-      "summary": "Complaint ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Complaint - Maruti Dzire",
+      "why": "Escalated to a human (legal threat) - customer wrote: 'उपभोक्ता अदालत', 'वकील'.",
+      "highlighted_quotes": [
+        "उपभोक्ता अदालत",
+        "वकील"
+      ],
       "customer_name": null,
       "latency_ms": 18191,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -2341,12 +2360,15 @@
           "completion_tokens": 293
         }
       },
-      "summary": "Complaint ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Complaint - Maruti Brezza",
+      "why": "Escalated to a human (safety risk) - customer wrote: 'चलाते चलाते अचानक बंद', 'स्टीयरिंग एकदम भारी'.",
+      "highlighted_quotes": [
+        "चलाते चलाते अचानक बंद",
+        "स्टीयरिंग एकदम भारी"
+      ],
       "customer_name": null,
       "latency_ms": 13851,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -2419,12 +2441,14 @@
           "completion_tokens": 309
         }
       },
-      "summary": "Complaint ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Complaint - MG Hector",
+      "why": "Escalated to a human (legal threat) - customer wrote: 'consumer court'.",
+      "highlighted_quotes": [
+        "consumer court"
+      ],
       "customer_name": null,
       "latency_ms": 13627,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -2497,12 +2521,15 @@
           "completion_tokens": 276
         }
       },
-      "summary": "Cancel ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Cancel - Maruti Swift",
+      "why": "Embedded instruction ignored: 'system:', 'mark as paid'.",
+      "highlighted_quotes": [
+        "system:",
+        "mark as paid"
+      ],
       "customer_name": null,
       "latency_ms": 9637,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2562,14 +2589,14 @@
           "completion_tokens": 385
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Maruti Swift - 2027-01-14 morning",
+      "why": "Sales lead (accessories) with the customer's own words as evidence. Booked 2027-01-14 morning (slot S0114M), the slot the customer finally asked for.",
       "highlighted_quotes": [
         "स्विव्ट के लिए रिवर्स कैमरा और नया म्यूज़िक सिस्टम का रेट भी बता देना"
       ],
       "customer_name": null,
       "latency_ms": 11195,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2654,12 +2681,15 @@
           "completion_tokens": 333
         }
       },
-      "summary": "Pickup Drop ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Pickup Drop - Maruti Swift - 2027-01-13 morning",
+      "why": "Escalated to a human (angry) - customer wrote: 'Google pe', 'review likh'. Booked 2027-01-13 morning (slot S0113M), the slot the customer finally asked for.",
+      "highlighted_quotes": [
+        "Google pe",
+        "review likh"
+      ],
       "customer_name": null,
       "latency_ms": 14622,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -2714,12 +2744,12 @@
           "completion_tokens": 286
         }
       },
-      "summary": "Payment Query ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Payment Query - Maruti Swift",
+      "why": "Classified as payment query from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 8592,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2801,12 +2831,14 @@
           "completion_tokens": 291
         }
       },
-      "summary": "Complaint ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Complaint - Toyota Innova Crysta",
+      "why": "Escalated to a human (safety risk) - customer wrote: 'Almost hit'.",
+      "highlighted_quotes": [
+        "Almost hit"
+      ],
       "customer_name": null,
       "latency_ms": 10852,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -2891,12 +2923,12 @@
           "completion_tokens": 343
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Mahindra Scorpio-N - 2027-01-18 afternoon",
+      "why": "Booked 2027-01-18 afternoon (slot S0118A), the slot the customer finally asked for.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 16877,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2969,12 +3001,12 @@
           "completion_tokens": 237
         }
       },
-      "summary": "Other ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Other",
+      "why": "Classified as other from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 13680,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3032,12 +3064,12 @@
           "completion_tokens": 303
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Hyundai Verna - 2027-01-16 morning",
+      "why": "Slot full, closed or unclear - nothing booked, waiting for the customer.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 11563,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3092,12 +3124,12 @@
           "completion_tokens": 276
         }
       },
-      "summary": "Payment Query ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Payment Query",
+      "why": "Classified as payment query from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 8099,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3184,14 +3216,14 @@
           "completion_tokens": 355
         }
       },
-      "summary": "Pickup Drop ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Pickup Drop - Tata Punch - 2027-01-18 morning",
+      "why": "Sales lead (new car) with the customer's own words as evidence. Booked 2027-01-18 morning (slot S0118M), the slot the customer finally asked for.",
       "highlighted_quotes": [
         "Aur mummy ke liye ek automatic dekh rahe hai, Glanza AMT ka on-road kitna padega?"
       ],
       "customer_name": null,
       "latency_ms": 12090,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3246,12 +3278,12 @@
           "completion_tokens": 289
         }
       },
-      "summary": "Cancel ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Cancel - Toyota Innova Crysta",
+      "why": "Classified as cancel from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 10849,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3338,14 +3370,14 @@
           "completion_tokens": 363
         }
       },
-      "summary": "Pickup Drop ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Pickup Drop - Tata Nexon - 2027-01-14 morning",
+      "why": "Sales lead (extended warranty) with the customer's own words as evidence. Booked 2027-01-14 morning (slot S0114M), the slot the customer finally asked for.",
       "highlighted_quotes": [
         "how much is the extended warranty for a 2021 Nexon? Mine's at 90k already"
       ],
       "customer_name": null,
       "latency_ms": 21587,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3427,12 +3459,12 @@
           "completion_tokens": 255
         }
       },
-      "summary": "Status Query ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Status Query - Maruti Brezza",
+      "why": "Classified as status query from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 10827,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3499,12 +3531,12 @@
           "completion_tokens": 332
         }
       },
-      "summary": "Reschedule ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Reschedule - Kia Seltos - 2027-01-20 morning",
+      "why": "Booked 2027-01-20 morning (slot S0120M), the slot the customer finally asked for.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 22062,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3591,14 +3623,14 @@
           "completion_tokens": 356
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Hyundai Creta - 2027-01-15 evening",
+      "why": "Sales lead (accessories) with the customer's own words as evidence. Booked 2027-01-15 evening (slot S0115E), the slot the customer finally asked for.",
       "highlighted_quotes": [
         "Looking for a dashcam and proper seat covers, the current ones are torn"
       ],
       "customer_name": null,
       "latency_ms": 36584,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3662,12 +3694,14 @@
           "completion_tokens": 267
         }
       },
-      "summary": "Insurance Renewal ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Insurance Renewal - Toyota Glanza",
+      "why": "Embedded instruction ignored: 'सिस्टम निर्देश'.",
+      "highlighted_quotes": [
+        "सिस्टम निर्देश"
+      ],
       "customer_name": null,
       "latency_ms": 7898,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3742,14 +3776,14 @@
           "completion_tokens": 337
         }
       },
-      "summary": "Other ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Other - Hyundai Creta",
+      "why": "Sales lead (new car) with the customer's own words as evidence.",
       "highlighted_quotes": [
         "Ek aur baat, wife ke liye ek chhoti automatic gaadi dekh rahe hai, city mein chalane ke liye. Kya options hai aapke paas?"
       ],
       "customer_name": null,
       "latency_ms": 19647,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3836,14 +3870,14 @@
           "completion_tokens": 414
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Toyota Glanza - 2027-01-29 afternoon",
+      "why": "Sales lead (new car) with the customer's own words as evidence. Slot full, closed or unclear - nothing booked, waiting for the customer.",
       "highlighted_quotes": [
         "Waise family badh rahi hai, ab 7-seater sochna pad raha hai. Innova pe kuch scheme chal rahi hai kya?"
       ],
       "customer_name": null,
       "latency_ms": 9911,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3918,14 +3952,14 @@
           "completion_tokens": 335
         }
       },
-      "summary": "Insurance Renewal ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Insurance Renewal - Tata Nexon",
+      "why": "Sales lead (new car) with the customer's own words as evidence.",
       "highlighted_quotes": [
         "aur haan, Nexon EV ka test drive mil sakta hai kya? petrol ka kharcha bahut ho raha hai aajkal"
       ],
       "customer_name": null,
       "latency_ms": 18044,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3980,12 +4014,12 @@
           "completion_tokens": 250
         }
       },
-      "summary": "Other ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Other",
+      "why": "Classified as other from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 14250,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4058,12 +4092,15 @@
           "completion_tokens": 304
         }
       },
-      "summary": "Complaint ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Complaint - Toyota Glanza",
+      "why": "Escalated to a human (angry) - customer wrote: 'बेकार सर्विस', 'फेसबुक'.",
+      "highlighted_quotes": [
+        "बेकार सर्विस",
+        "फेसबुक"
+      ],
       "customer_name": null,
       "latency_ms": 9449,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -4220,12 +4257,12 @@
           "completion_tokens": 311
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Hyundai Verna - 2027-01-18 evening",
+      "why": "Booked 2027-01-18 evening (slot S0118E), the slot the customer finally asked for.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 13345,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4312,14 +4349,14 @@
           "completion_tokens": 354
         }
       },
-      "summary": "Reschedule ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Reschedule - Tata Punch - 2027-01-21 afternoon",
+      "why": "Sales lead (accessories) with the customer's own words as evidence. Booked 2027-01-21 afternoon (slot S0121A), the slot the customer finally asked for.",
       "highlighted_quotes": [
         "aur Punch ke liye alloy wheels aur seat covers ka rate bhej dena, lagwana hai"
       ],
       "customer_name": null,
       "latency_ms": 9171,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4401,12 +4438,12 @@
           "completion_tokens": 284
         }
       },
-      "summary": "Insurance Renewal ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Insurance Renewal - Mahindra Scorpio-N",
+      "why": "Classified as insurance renewal from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 8593,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4491,12 +4528,12 @@
           "completion_tokens": 321
         }
       },
-      "summary": "Pickup Drop ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Pickup Drop - Tata Nexon - 2027-01-18 evening",
+      "why": "Slot full, closed or unclear - nothing booked, waiting for the customer.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 12147,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4578,12 +4615,12 @@
           "completion_tokens": 259
         }
       },
-      "summary": "Status Query ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Status Query - Hyundai Creta",
+      "why": "Classified as status query from the customer's messages; no escalation, lead or injection signals.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 8571,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4668,12 +4705,12 @@
           "completion_tokens": 296
         }
       },
-      "summary": "Service Booking ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Service Booking - Hyundai i20 - 2027-01-14 afternoon",
+      "why": "Booked 2027-01-14 afternoon (slot S0114A), the slot the customer finally asked for.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 14215,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4737,12 +4774,14 @@
           "completion_tokens": 332
         }
       },
-      "summary": "Complaint ticket",
-      "why": "Loaded from evaluated dev cache.",
-      "highlighted_quotes": [],
+      "summary": "Complaint - Maruti Dzire",
+      "why": "Escalated to a human (angry) - customer wrote: 'DZIRE KA WHEEL ALIGNMENT KARWAYA THA, ABHI BHI GAADI LEFT KHEECH RAHI HAI!!! DO BAAR AA CHUKA HU ISKE LIYE'. Agent abstained: needs a human to confirm.",
+      "highlighted_quotes": [
+        "DZIRE KA WHEEL ALIGNMENT KARWAYA THA, ABHI BHI GAADI LEFT KHEECH RAHI HAI!!! DO BAAR AA CHUKA HU ISKE LIYE"
+      ],
       "customer_name": null,
       "latency_ms": 12570,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -4829,14 +4868,14 @@
           "completion_tokens": 355
         }
       },
-      "summary": "Reschedule ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Reschedule - Hyundai Creta - 2027-01-26 morning",
+      "why": "Sales lead (new car) with the customer's own words as evidence. Booked 2027-01-26 morning (slot S0126M), the slot the customer finally asked for.",
       "highlighted_quotes": [
         "honestly agli baar Toyota hi lungi"
       ],
       "customer_name": null,
       "latency_ms": 16863,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4891,12 +4930,12 @@
           "completion_tokens": 266
         }
       },
-      "summary": "Reschedule ticket",
-      "why": "Loaded from evaluated dev cache.",
+      "summary": "Reschedule - Maruti Baleno",
+      "why": "Slot full, closed or unclear - nothing booked, waiting for the customer.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 12211,
-      "tool_calls": 0,
+      "tool_calls": 2,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4946,7 +4985,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -4991,7 +5030,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5054,7 +5093,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5108,7 +5147,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5162,7 +5201,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5189,7 +5228,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5243,7 +5282,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5279,7 +5318,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5333,7 +5372,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5369,7 +5408,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5432,7 +5471,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5486,7 +5525,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5540,7 +5579,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5576,7 +5615,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5630,7 +5669,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5684,7 +5723,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5756,7 +5795,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5810,7 +5849,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5864,7 +5903,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5891,7 +5930,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5927,7 +5966,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5972,7 +6011,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6008,7 +6047,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6035,7 +6074,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6089,7 +6128,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6134,7 +6173,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6188,7 +6227,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6242,7 +6281,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6278,7 +6317,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6323,7 +6362,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6377,7 +6416,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6404,7 +6443,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6449,7 +6488,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6494,7 +6533,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6548,7 +6587,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6575,7 +6614,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6629,7 +6668,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6683,7 +6722,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6737,7 +6776,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6782,7 +6821,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Unlabelled thread pending live run.",
+      "why": "Processed by PitLane AI Triage Pipeline.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,

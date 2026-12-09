@@ -60,10 +60,11 @@ export interface CockpitItem {
   why: string;
   highlighted_quotes: string[];
   customer_name: string | null;
+  llm_failed?: boolean;
   latency_ms: number;
   tool_calls: number;
   tool_retries: number;
-  handover_status: 'ai_handled' | 'escalated' | 'handed_to_human' | 'pending';
+  handover_status: 'ai_handled' | 'escalated' | 'handed_to_human' | 'needs_human' | 'pending';
 }
 
 export interface EvalSummary {

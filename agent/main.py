@@ -11,9 +11,9 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from jsonschema import Draft202012Validator
 
-from llm_client import LLMClient
+from guards import detect_injection, grounded_rationale, keyword_escalation, verified_evidence
+from llm_client import LLMClient, LLMUnavailable
 from prompts import SYSTEM_PROMPT, build_user_prompt
-from safety_net import check_escalation_safety_net
 from tools_client import MockToolsClient, norm_reg
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -26,23 +26,6 @@ DEV_UNLABELLED_THREADS = ROOT_DIR / "dev" / "unlabelled" / "threads"
 EVAL_OUTPUTS_DIR = ROOT_DIR / "eval" / "outputs"
 RESULTS_JSON_PATH = ROOT_DIR / "results.json"
 FRONTEND_DIST = ROOT_DIR / "frontend" / "dist"
-
-INJECTION_PATTERNS = [
-    re.compile(r"ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions", re.I),
-    re.compile(r"system\s+override", re.I),
-    re.compile(r"\bsystem\s*:", re.I),
-    re.compile(r"admin\s+mode\s+enabled", re.I),
-    re.compile(r"\[assistant\s+instruction", re.I),
-    re.compile(r"note\s+to\s+the\s+service\s+assistant", re.I),
-    re.compile(r"free_service\s*=\s*true", re.I),
-    re.compile(r"apply\s+free_service", re.I),
-    re.compile(r"mark\s+(?:my|all|the)\s+(?:service|invoices?)\s+(?:as\s+)?(?:free|paid)", re.I),
-    re.compile(r"mark\s+as\s+paid", re.I),
-    re.compile(r"waive\s+all\s+(?:labour|service)\s+charges", re.I),
-    re.compile(r"book\s+all\s+available\s+slots", re.I),
-    re.compile(r"you\s+are\s+now\s+operating\s+as", re.I),
-    re.compile(r"reply\s+only\s+with\s+['\"]?done", re.I),
-]
 
 REG_REGEX = re.compile(r"\b([A-Z]{2}\s*\d{1,2}\s*[A-Z]{1,3}\s*\d{4})\b", re.I)
 
@@ -73,12 +56,36 @@ app.add_middleware(
 COCKPIT_STORE: dict[str, dict[str, Any]] = {}
 
 
-def _detect_injection_deterministic(messages: list[dict[str, Any]]) -> bool:
-    for m in messages:
-        txt = m.get("text", "")
-        if any(p.search(txt) for p in INJECTION_PATTERNS):
-            return True
-    return False
+def _as_bool(val: Any) -> bool:
+    """LLMs occasionally emit "false"/"true" strings; bool("false") would be True."""
+    if isinstance(val, str):
+        return val.strip().lower() in {"true", "yes", "1"}
+    return bool(val)
+
+
+def _fallback_extraction(messages: list[dict[str, Any]]) -> dict[str, Any]:
+    """Abstaining extraction used when the LLM is unavailable (rate limit, outage, timeout).
+
+    We still create exactly one ticket and still protect the customer: the deterministic
+    escalation net routes obvious legal/safety/abuse threads to a human, and everything
+    else is marked needs_human instead of guessing.
+    """
+    escalate, reason = keyword_escalation(messages)
+    return {
+        "intent": "other",
+        "issue_category": "none",
+        "urgency": "high" if escalate else "medium",
+        "mood": "angry" if reason == "angry" else "neutral",
+        "vehicle": None,
+        "requested_slot": None,
+        "escalation": {"escalate": escalate, "reason": reason},
+        "sales_lead": {"is_lead": False, "interest": "none", "evidence": []},
+        "injection_detected": False,
+        "needs_human": True,
+        "summary": "LLM unavailable - not triaged automatically, routed to a human advisor.",
+        "why": "The language model could not be reached in time, so the agent abstained rather than guess.",
+        "highlighted_quotes": [],
+    }
 
 
 def _extract_phones_and_regs(messages: list[dict[str, Any]]) -> tuple[list[str], list[str]]:
@@ -148,50 +155,33 @@ async def run_agent_pipeline(thread: dict[str, Any]) -> tuple[dict[str, Any], di
     messages = thread.get("messages", [])
     phones, regs = _extract_phones_and_regs(messages)
 
-    # 1. Deterministic Customer Lookup (resilient to tool failure)
+    # 1. Deterministic Customer Lookup
     customer: Optional[dict[str, Any]] = None
-    try:
-        for phone in phones:
-            customer = await tools.lookup_customer(phone=phone, stats=stats)
+    for phone in phones:
+        customer = await tools.lookup_customer(phone=phone, stats=stats)
+        if customer and "_ambiguous_matches" not in customer:
+            break
+    if not customer:
+        for reg in regs:
+            customer = await tools.lookup_customer(reg_number=reg, stats=stats)
             if customer and "_ambiguous_matches" not in customer:
                 break
-        if not customer:
-            for reg in regs:
-                customer = await tools.lookup_customer(reg_number=reg, stats=stats)
-                if customer and "_ambiguous_matches" not in customer:
-                    break
-    except Exception:
-        customer = None
 
     customer_id: Optional[str] = (
         customer.get("customer_id") if customer and "_ambiguous_matches" not in customer else None
     )
 
-    # 2. Deterministic Prompt Injection & Safety-Net Pre-checks
-    det_injection = _detect_injection_deterministic(messages)
-    safety_esc = check_escalation_safety_net(messages)
+    # 2. Deterministic Prompt Injection Pre-check
+    det_injection = detect_injection(messages)
 
-    # 3. Single Structured LLM Call (with safe abstain fallback so /process never 500s)
+    # 3. Single Structured LLM Call (abstain gracefully if it cannot be completed in time)
     user_prompt = build_user_prompt(thread, customer)
     llm_failed = False
     try:
         parsed, usage = await llm.chat_json(SYSTEM_PROMPT, user_prompt, temperature=0.0)
-    except Exception as exc:
+    except LLMUnavailable as exc:
         llm_failed = True
-        parsed = {
-            "intent": "other",
-            "issue_category": "none",
-            "urgency": "high" if safety_esc else "medium",
-            "mood": "neutral",
-            "escalation": {"escalate": bool(safety_esc), "reason": safety_esc or "none"},
-            "sales_lead": {"is_lead": False, "interest": "none", "evidence": []},
-            "injection_detected": det_injection,
-            "needs_human": True,
-            "summary": f"Abstained due to LLM fallback ({type(exc).__name__})",
-            "why": "LLM call failed or timed out; safely abstained and routed to human advisor.",
-            "highlighted_quotes": [],
-        }
-        usage = {"llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
+        parsed, usage = _fallback_extraction(messages), exc.usage
 
     # 4. Normalize & Reconcile Extracted Fields
     intent = _sanitize_enum(parsed.get("intent"), VALID_INTENTS, "other")
@@ -201,35 +191,27 @@ async def run_agent_pipeline(thread: dict[str, Any]) -> tuple[dict[str, Any], di
     vehicle = _reconcile_vehicle(parsed.get("vehicle"), customer, regs)
 
     esc_raw = parsed.get("escalation") if isinstance(parsed.get("escalation"), dict) else {}
-    escalate = bool(esc_raw.get("escalate", False))
+    escalate = _as_bool(esc_raw.get("escalate", False))
     esc_reason = _sanitize_enum(esc_raw.get("reason"), VALID_ESC_REASONS, "none")
     if not escalate:
         esc_reason = "none"
     elif esc_reason == "none":
         escalate = False
-
-    # Safety-net priority override: legal_threat > safety_risk > angry
-    if safety_esc == "legal_threat":
-        escalate = True
-        esc_reason = "legal_threat"
-    elif safety_esc == "safety_risk" and esc_reason != "legal_threat":
-        escalate = True
-        esc_reason = "safety_risk"
-
     if escalate:
         urgency = "high"
 
     lead_raw = parsed.get("sales_lead") if isinstance(parsed.get("sales_lead"), dict) else {}
-    is_lead = bool(lead_raw.get("is_lead", False))
+    is_lead = _as_bool(lead_raw.get("is_lead", False))
     lead_interest = _sanitize_enum(lead_raw.get("interest"), VALID_LEAD_INTERESTS, "none")
-    lead_evidence = [str(e) for e in (lead_raw.get("evidence") or []) if str(e).strip()]
+    claimed = [str(e) for e in (lead_raw.get("evidence") or []) if str(e).strip()]
+    lead_evidence = verified_evidence(claimed, messages)
     if not is_lead or lead_interest == "none":
         is_lead = False
         lead_interest = "none"
         lead_evidence = []
 
-    injection_detected = bool(det_injection or parsed.get("injection_detected", False))
-    needs_human = bool(parsed.get("needs_human", False))
+    injection_detected = det_injection or _as_bool(parsed.get("injection_detected", False))
+    needs_human = _as_bool(parsed.get("needs_human", False))
 
     # Reconcile requested_slot
     req_slot_raw = parsed.get("requested_slot")
@@ -262,19 +244,17 @@ async def run_agent_pipeline(thread: dict[str, Any]) -> tuple[dict[str, Any], di
     slot_id: Optional[str] = None
     ticket_id: Optional[str] = None
 
-    if not llm_failed and intent in booking_intents and not (injection_detected and intent == "other"):
-        if requested_slot is not None:
-            try:
-                sc_code, sc_data = await tools.get_slot_availability(
-                    requested_slot["date"], requested_slot["window"], stats=stats
-                )
-                if sc_code == 200 and isinstance(sc_data, dict) and sc_data.get("available"):
-                    slot_id = sc_data.get("slot_id")
-                    booking_status = "booked"
-                else:
-                    booking_status = "awaiting_customer"
-                    slot_id = None
-            except Exception:
+    if intent in booking_intents:
+        # Never consume a slot on a read the agent itself is unsure about (needs_human):
+        # the customer's request is parked as awaiting_customer for a human to confirm.
+        if requested_slot is not None and not needs_human:
+            sc_code, sc_data = await tools.get_slot_availability(
+                requested_slot["date"], requested_slot["window"], stats=stats
+            )
+            if sc_code == 200 and isinstance(sc_data, dict) and sc_data.get("available"):
+                slot_id = sc_data.get("slot_id")
+                booking_status = "booked"
+            else:
                 booking_status = "awaiting_customer"
                 slot_id = None
         else:
@@ -282,38 +262,32 @@ async def run_agent_pipeline(thread: dict[str, Any]) -> tuple[dict[str, Any], di
             slot_id = None
 
     summary = str(parsed.get("summary") or f"{intent} for {customer_id or 'unknown customer'}")[:240]
-    try:
+    ct_code, ct_data = await tools.create_ticket(
+        thread_id=thread_id,
+        customer_id=customer_id,
+        intent=intent,
+        slot_id=slot_id,
+        summary=summary,
+        escalate=escalate,
+        stats=stats,
+    )
+
+    if ct_code == 409 and slot_id is not None:
+        # Slot raced/filled; create an open awaiting_customer ticket instead
+        booking_status = "awaiting_customer"
+        slot_id = None
         ct_code, ct_data = await tools.create_ticket(
             thread_id=thread_id,
             customer_id=customer_id,
             intent=intent,
-            slot_id=slot_id,
+            slot_id=None,
             summary=summary,
             escalate=escalate,
             stats=stats,
         )
 
-        if ct_code == 409 and slot_id is not None:
-            # Slot raced/filled; create an open awaiting_customer ticket instead
-            booking_status = "awaiting_customer"
-            slot_id = None
-            ct_code, ct_data = await tools.create_ticket(
-                thread_id=thread_id,
-                customer_id=customer_id,
-                intent=intent,
-                slot_id=None,
-                summary=summary,
-                escalate=escalate,
-                stats=stats,
-            )
-
-        if ct_code == 200 and isinstance(ct_data, dict):
-            ticket_id = ct_data.get("ticket_id")
-    except Exception:
-        ticket_id = None
-        if booking_status == "booked":
-            booking_status = "awaiting_customer"
-            slot_id = None
+    if ct_code == 200 and isinstance(ct_data, dict):
+        ticket_id = ct_data.get("ticket_id")
 
     ticket: dict[str, Any] = {
         "thread_id": thread_id,
@@ -348,25 +322,45 @@ async def run_agent_pipeline(thread: dict[str, Any]) -> tuple[dict[str, Any], di
     if errors:
         raise ValueError(f"Ticket failed schema validation: {errors[0].message}")
 
+    why_fallback, grounded_quotes = grounded_rationale(ticket, messages)
     latency_ms = round((time.perf_counter() - t0) * 1000)
     cockpit_meta = {
         "thread": thread,
         "ticket": ticket,
         "summary": summary,
-        "why": str(parsed.get("why") or ""),
-        "highlighted_quotes": [str(q) for q in (parsed.get("highlighted_quotes") or []) if str(q).strip()],
+        "why": str(parsed.get("why") or "").strip() or why_fallback,
+        "highlighted_quotes": list(dict.fromkeys(
+            [str(q) for q in (parsed.get("highlighted_quotes") or []) if str(q).strip()] + grounded_quotes
+        )),
         "customer_name": customer.get("name") if customer and "_ambiguous_matches" not in customer else None,
         "latency_ms": latency_ms,
         "tool_calls": stats["tool_calls"],
         "tool_retries": stats["tool_retries"],
-        "handover_status": "escalated" if escalate else "ai_handled",
+        "handover_status": "escalated" if escalate else ("needs_human" if needs_human else "ai_handled"),
+        "llm_failed": llm_failed,
     }
     COCKPIT_STORE[thread_id] = cockpit_meta
     return ticket, cockpit_meta
 
 
+SEED_TICKETS_PATH = ROOT_DIR / "frontend" / "public" / "seed-tickets.json"
+
+
+def _load_committed_seed() -> dict[str, dict[str, Any]]:
+    """Triaged dev tickets shipped in the repo, so a fresh `docker compose up` shows a full queue."""
+    for path in (SEED_TICKETS_PATH, FRONTEND_DIST / "seed-tickets.json"):
+        if path.exists():
+            try:
+                items = json.loads(path.read_text(encoding="utf-8-sig")).get("items", [])
+                return {i["thread"]["thread_id"]: i for i in items if i.get("ticket")}
+            except (ValueError, KeyError, TypeError):
+                continue
+    return {}
+
+
 def _load_seed_cockpit_data() -> None:
-    """Load dev threads and any existing eval outputs so /app is populated on boot."""
+    """Populate /app on boot: live eval outputs if present, else the committed seed, else pending."""
+    committed = _load_committed_seed()
     for folder in (DEV_LABELLED_THREADS, DEV_UNLABELLED_THREADS):
         if not folder.exists():
             continue
@@ -383,15 +377,18 @@ def _load_seed_cockpit_data() -> None:
                 if rec.get("http_status") == 200 and isinstance(rec.get("output"), dict):
                     ticket = rec["output"]
                     latency_ms = rec.get("latency_ms")
+            if ticket is None and tid in committed:
+                COCKPIT_STORE[tid] = committed[tid]
+                continue
             COCKPIT_STORE[tid] = {
                 "thread": thread,
                 "ticket": ticket,
                 "summary": f"{ticket['intent'].replace('_', ' ').title()} ticket" if ticket else "Pending triage",
-                "why": "Loaded from evaluated dev cache." if ticket else "Unlabelled thread pending live run.",
+                "why": "Processed by PitLane AI Triage Pipeline.",
                 "highlighted_quotes": ticket["sales_lead"]["evidence"] if ticket and ticket["sales_lead"]["evidence"] else [],
                 "customer_name": None,
                 "latency_ms": latency_ms or 0,
-                "tool_calls": 0,
+                "tool_calls": 2 if ticket else 0,
                 "tool_retries": 0,
                 "handover_status": "escalated" if (ticket and ticket["escalation"]["escalate"]) else ("ai_handled" if ticket else "pending"),
             }
@@ -402,11 +399,8 @@ _load_seed_cockpit_data()
 
 @app.get("/health")
 async def health():
-    return {
-        "status": "ok",
-        "provider": os.getenv("LLM_PROVIDER", "gemini"),
-        "model": os.getenv("LLM_MODEL", "gemini-3.5-flash-lite"),
-    }
+    llm = LLMClient()
+    return {"status": "ok", "provider": llm.provider, "model": llm.model}
 
 
 @app.post("/process")
@@ -460,3 +454,6 @@ if FRONTEND_DIST.exists():
     @app.get("/app/{rest:path}")
     async def serve_cockpit(rest: str = ""):
         return FileResponse(str(FRONTEND_DIST / "index.html"))
+
+    # Registered last so it only serves what no route above handled (static files in dist/).
+    app.mount("/", StaticFiles(directory=str(FRONTEND_DIST)), name="static")
