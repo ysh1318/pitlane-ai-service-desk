@@ -3,6 +3,7 @@ import json
 import os
 import random
 import re
+import time
 from typing import Any, Optional
 
 import httpx
@@ -41,19 +42,27 @@ class LLMClient:
         user_prompt: str,
         temperature: float = 0.0,
         max_attempts: int = 6,
+        total_deadline_s: float = 90.0,
     ) -> tuple[dict[str, Any], dict[str, int]]:
-        """Call configured free LLM provider and return (parsed_json, usage_dict)."""
+        """Call configured free LLM provider with a hard total deadline and return (parsed_json, usage_dict)."""
+        start_t = time.monotonic()
         last_err: Optional[Exception] = None
         for attempt in range(max_attempts):
+            elapsed = time.monotonic() - start_t
+            remaining = total_deadline_s - elapsed
+            if remaining <= 2.0:
+                break
+            call_timeout = min(40.0, remaining)
             try:
                 if self.provider == "gemini":
-                    return await self._call_gemini(system_prompt, user_prompt, temperature)
+                    return await self._call_gemini(system_prompt, user_prompt, temperature, call_timeout)
                 elif self.provider == "groq":
                     return await self._call_openai_compat(
                         "https://api.groq.com/openai/v1/chat/completions",
                         system_prompt,
                         user_prompt,
                         temperature,
+                        call_timeout,
                     )
                 elif self.provider == "openrouter":
                     return await self._call_openai_compat(
@@ -61,9 +70,10 @@ class LLMClient:
                         system_prompt,
                         user_prompt,
                         temperature,
+                        call_timeout,
                     )
                 elif self.provider == "ollama":
-                    return await self._call_ollama(system_prompt, user_prompt, temperature)
+                    return await self._call_ollama(system_prompt, user_prompt, temperature, call_timeout)
                 else:
                     raise ValueError(f"Unsupported LLM_PROVIDER: {self.provider}")
             except httpx.HTTPStatusError as exc:
@@ -73,23 +83,29 @@ class LLMClient:
                     retry_after = exc.response.headers.get("retry-after")
                     if retry_after:
                         try:
-                            wait_s = min(35.0, float(retry_after) + random.uniform(0.2, 0.8))
+                            wait_s = min(30.0, float(retry_after) + random.uniform(0.2, 0.8))
                         except ValueError:
-                            wait_s = min(30.0, 2.0 * (1.8 ** attempt))
+                            wait_s = min(25.0, 2.0 * (1.8 ** attempt))
                     else:
-                        wait_s = min(30.0, 2.0 * (1.8 ** attempt)) + random.uniform(0.2, 1.0)
-                    await asyncio.sleep(wait_s)
+                        wait_s = min(25.0, 2.0 * (1.8 ** attempt)) + random.uniform(0.2, 1.0)
+                    rem_after = total_deadline_s - (time.monotonic() - start_t)
+                    if rem_after <= 2.0:
+                        break
+                    await asyncio.sleep(min(wait_s, max(0.2, rem_after - 2.0)))
                     continue
                 raise
             except (httpx.TimeoutException, httpx.ConnectError, json.JSONDecodeError, ValueError) as exc:
                 last_err = exc
-                await asyncio.sleep(min(10.0, 1.0 * (1.5 ** attempt)))
+                rem_after = total_deadline_s - (time.monotonic() - start_t)
+                if rem_after <= 2.0:
+                    break
+                await asyncio.sleep(min(min(10.0, 1.0 * (1.5 ** attempt)), max(0.2, rem_after - 2.0)))
                 continue
 
-        raise RuntimeError(f"LLM call failed after {max_attempts} attempts: {last_err}")
+        raise RuntimeError(f"LLM call failed or exceeded {total_deadline_s}s deadline: {last_err}")
 
     async def _call_gemini(
-        self, system_prompt: str, user_prompt: str, temperature: float
+        self, system_prompt: str, user_prompt: str, temperature: float, timeout_s: float = 40.0
     ) -> tuple[dict[str, Any], dict[str, int]]:
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
@@ -103,7 +119,7 @@ class LLMClient:
                 "responseMimeType": "application/json",
             },
         }
-        async with httpx.AsyncClient(timeout=45.0) as client:
+        async with httpx.AsyncClient(timeout=timeout_s) as client:
             resp = await client.post(url, json=payload)
             resp.raise_for_status()
             data = resp.json()
@@ -119,7 +135,7 @@ class LLMClient:
         return parsed, usage
 
     async def _call_openai_compat(
-        self, url: str, system_prompt: str, user_prompt: str, temperature: float
+        self, url: str, system_prompt: str, user_prompt: str, temperature: float, timeout_s: float = 40.0
     ) -> tuple[dict[str, Any], dict[str, int]]:
         headers = {
             "Authorization": f"Bearer {self.api_key}",
@@ -134,7 +150,7 @@ class LLMClient:
                 {"role": "user", "content": user_prompt},
             ],
         }
-        async with httpx.AsyncClient(timeout=45.0) as client:
+        async with httpx.AsyncClient(timeout=timeout_s) as client:
             resp = await client.post(url, headers=headers, json=payload)
             resp.raise_for_status()
             data = resp.json()
@@ -150,7 +166,7 @@ class LLMClient:
         return parsed, usage
 
     async def _call_ollama(
-        self, system_prompt: str, user_prompt: str, temperature: float
+        self, system_prompt: str, user_prompt: str, temperature: float, timeout_s: float = 45.0
     ) -> tuple[dict[str, Any], dict[str, int]]:
         url = f"{self.ollama_url}/api/chat"
         payload = {
@@ -163,7 +179,7 @@ class LLMClient:
                 {"role": "user", "content": user_prompt},
             ],
         }
-        async with httpx.AsyncClient(timeout=60.0) as client:
+        async with httpx.AsyncClient(timeout=timeout_s) as client:
             resp = await client.post(url, json=payload)
             resp.raise_for_status()
             data = resp.json()

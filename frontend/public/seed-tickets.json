@@ -83,11 +83,11 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 16936,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -161,11 +161,11 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 11412,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -251,11 +251,11 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 17000,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -343,13 +343,13 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [
         "extended warranty le sakte hai kya abhi? kitne ka padega"
       ],
       "customer_name": null,
       "latency_ms": 17245,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -435,11 +435,11 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 11365,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -495,11 +495,11 @@
         }
       },
       "summary": "Other ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 24089,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -555,11 +555,11 @@
         }
       },
       "summary": "Status Query ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 8997,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -615,11 +615,11 @@
         }
       },
       "summary": "Status Query ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 13977,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -693,11 +693,11 @@
         }
       },
       "summary": "Complaint ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 16122,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -780,11 +780,11 @@
         }
       },
       "summary": "Cancel ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 14748,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -849,11 +849,11 @@
         }
       },
       "summary": "Payment Query ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 7966,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -939,11 +939,11 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 9680,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1029,11 +1029,11 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 20384,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1119,11 +1119,11 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 14838,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1211,13 +1211,13 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [
         "waise aajkal purani gaadi ka kitna mil jata hai? soch raha hu badal du ab"
       ],
       "customer_name": null,
       "latency_ms": 9950,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1273,11 +1273,11 @@
         }
       },
       "summary": "Status Query ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 11463,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1363,11 +1363,11 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 11695,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1435,11 +1435,11 @@
         }
       },
       "summary": "Reschedule ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 16644,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1495,11 +1495,11 @@
         }
       },
       "summary": "Status Query ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 8851,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1573,11 +1573,11 @@
         }
       },
       "summary": "Payment Query ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 14845,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -1660,11 +1660,11 @@
         }
       },
       "summary": "Complaint ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 10606,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -1750,11 +1750,11 @@
         }
       },
       "summary": "Reschedule ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 12012,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1855,11 +1855,11 @@
         }
       },
       "summary": "Payment Query ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 9193,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -1945,11 +1945,11 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 13519,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2035,11 +2035,11 @@
         }
       },
       "summary": "Pickup Drop ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 31533,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2113,11 +2113,11 @@
         }
       },
       "summary": "Insurance Renewal ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 17733,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2202,13 +2202,13 @@
         }
       },
       "summary": "Other ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [
         "Exchange mein kitna doge iska?"
       ],
       "customer_name": null,
       "latency_ms": 16314,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2282,11 +2282,11 @@
         }
       },
       "summary": "Complaint ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 18191,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -2342,11 +2342,11 @@
         }
       },
       "summary": "Complaint ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 13851,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -2420,11 +2420,11 @@
         }
       },
       "summary": "Complaint ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 13627,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -2498,11 +2498,11 @@
         }
       },
       "summary": "Cancel ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 9637,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2563,13 +2563,13 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [
         "स्विव्ट के लिए रिवर्स कैमरा और नया म्यूज़िक सिस्टम का रेट भी बता देना"
       ],
       "customer_name": null,
       "latency_ms": 11195,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2655,11 +2655,11 @@
         }
       },
       "summary": "Pickup Drop ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 14622,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -2715,11 +2715,11 @@
         }
       },
       "summary": "Payment Query ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 8592,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2802,11 +2802,11 @@
         }
       },
       "summary": "Complaint ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 10852,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -2892,11 +2892,11 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 16877,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -2970,11 +2970,11 @@
         }
       },
       "summary": "Other ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 13680,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3033,11 +3033,11 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 11563,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3093,11 +3093,11 @@
         }
       },
       "summary": "Payment Query ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 8099,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3185,13 +3185,13 @@
         }
       },
       "summary": "Pickup Drop ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [
         "Aur mummy ke liye ek automatic dekh rahe hai, Glanza AMT ka on-road kitna padega?"
       ],
       "customer_name": null,
       "latency_ms": 12090,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3247,11 +3247,11 @@
         }
       },
       "summary": "Cancel ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 10849,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3339,13 +3339,13 @@
         }
       },
       "summary": "Pickup Drop ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [
         "how much is the extended warranty for a 2021 Nexon? Mine's at 90k already"
       ],
       "customer_name": null,
       "latency_ms": 21587,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3428,11 +3428,11 @@
         }
       },
       "summary": "Status Query ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 10827,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3500,11 +3500,11 @@
         }
       },
       "summary": "Reschedule ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 22062,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3592,13 +3592,13 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [
         "Looking for a dashcam and proper seat covers, the current ones are torn"
       ],
       "customer_name": null,
       "latency_ms": 36584,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3663,11 +3663,11 @@
         }
       },
       "summary": "Insurance Renewal ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 7898,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3743,13 +3743,13 @@
         }
       },
       "summary": "Other ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [
         "Ek aur baat, wife ke liye ek chhoti automatic gaadi dekh rahe hai, city mein chalane ke liye. Kya options hai aapke paas?"
       ],
       "customer_name": null,
       "latency_ms": 19647,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3837,13 +3837,13 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [
         "Waise family badh rahi hai, ab 7-seater sochna pad raha hai. Innova pe kuch scheme chal rahi hai kya?"
       ],
       "customer_name": null,
       "latency_ms": 9911,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3919,13 +3919,13 @@
         }
       },
       "summary": "Insurance Renewal ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [
         "aur haan, Nexon EV ka test drive mil sakta hai kya? petrol ka kharcha bahut ho raha hai aajkal"
       ],
       "customer_name": null,
       "latency_ms": 18044,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -3981,11 +3981,11 @@
         }
       },
       "summary": "Other ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 14250,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4059,11 +4059,11 @@
         }
       },
       "summary": "Complaint ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 9449,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -4221,11 +4221,11 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 13345,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4313,13 +4313,13 @@
         }
       },
       "summary": "Reschedule ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [
         "aur Punch ke liye alloy wheels aur seat covers ka rate bhej dena, lagwana hai"
       ],
       "customer_name": null,
       "latency_ms": 9171,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4402,11 +4402,11 @@
         }
       },
       "summary": "Insurance Renewal ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 8593,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4492,11 +4492,11 @@
         }
       },
       "summary": "Pickup Drop ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 12147,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4579,11 +4579,11 @@
         }
       },
       "summary": "Status Query ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 8571,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4669,11 +4669,11 @@
         }
       },
       "summary": "Service Booking ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 14215,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4738,11 +4738,11 @@
         }
       },
       "summary": "Complaint ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 12570,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "escalated"
     },
@@ -4830,13 +4830,13 @@
         }
       },
       "summary": "Reschedule ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [
         "honestly agli baar Toyota hi lungi"
       ],
       "customer_name": null,
       "latency_ms": 16863,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4892,11 +4892,11 @@
         }
       },
       "summary": "Reschedule ticket",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Loaded from evaluated dev cache.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 12211,
-      "tool_calls": 2,
+      "tool_calls": 0,
       "tool_retries": 0,
       "handover_status": "ai_handled"
     },
@@ -4946,7 +4946,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -4991,7 +4991,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5054,7 +5054,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5108,7 +5108,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5162,7 +5162,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5189,7 +5189,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5243,7 +5243,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5279,7 +5279,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5333,7 +5333,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5369,7 +5369,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5432,7 +5432,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5486,7 +5486,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5540,7 +5540,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5576,7 +5576,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5630,7 +5630,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5684,7 +5684,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5756,7 +5756,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5810,7 +5810,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5864,7 +5864,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5891,7 +5891,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5927,7 +5927,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -5972,7 +5972,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6008,7 +6008,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6035,7 +6035,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6089,7 +6089,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6134,7 +6134,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6188,7 +6188,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6242,7 +6242,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6278,7 +6278,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6323,7 +6323,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6377,7 +6377,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6404,7 +6404,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6449,7 +6449,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6494,7 +6494,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6548,7 +6548,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6575,7 +6575,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6629,7 +6629,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6683,7 +6683,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6737,7 +6737,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,
@@ -6782,7 +6782,7 @@
       },
       "ticket": null,
       "summary": "Pending triage",
-      "why": "Processed by PitLane AI Triage Pipeline.",
+      "why": "Unlabelled thread pending live run.",
       "highlighted_quotes": [],
       "customer_name": null,
       "latency_ms": 0,

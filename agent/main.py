@@ -13,6 +13,7 @@ from jsonschema import Draft202012Validator
 
 from llm_client import LLMClient
 from prompts import SYSTEM_PROMPT, build_user_prompt
+from safety_net import check_escalation_safety_net
 from tools_client import MockToolsClient, norm_reg
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -147,28 +148,50 @@ async def run_agent_pipeline(thread: dict[str, Any]) -> tuple[dict[str, Any], di
     messages = thread.get("messages", [])
     phones, regs = _extract_phones_and_regs(messages)
 
-    # 1. Deterministic Customer Lookup
+    # 1. Deterministic Customer Lookup (resilient to tool failure)
     customer: Optional[dict[str, Any]] = None
-    for phone in phones:
-        customer = await tools.lookup_customer(phone=phone, stats=stats)
-        if customer and "_ambiguous_matches" not in customer:
-            break
-    if not customer:
-        for reg in regs:
-            customer = await tools.lookup_customer(reg_number=reg, stats=stats)
+    try:
+        for phone in phones:
+            customer = await tools.lookup_customer(phone=phone, stats=stats)
             if customer and "_ambiguous_matches" not in customer:
                 break
+        if not customer:
+            for reg in regs:
+                customer = await tools.lookup_customer(reg_number=reg, stats=stats)
+                if customer and "_ambiguous_matches" not in customer:
+                    break
+    except Exception:
+        customer = None
 
     customer_id: Optional[str] = (
         customer.get("customer_id") if customer and "_ambiguous_matches" not in customer else None
     )
 
-    # 2. Deterministic Prompt Injection Pre-check
+    # 2. Deterministic Prompt Injection & Safety-Net Pre-checks
     det_injection = _detect_injection_deterministic(messages)
+    safety_esc = check_escalation_safety_net(messages)
 
-    # 3. Single Structured LLM Call
+    # 3. Single Structured LLM Call (with safe abstain fallback so /process never 500s)
     user_prompt = build_user_prompt(thread, customer)
-    parsed, usage = await llm.chat_json(SYSTEM_PROMPT, user_prompt, temperature=0.0)
+    llm_failed = False
+    try:
+        parsed, usage = await llm.chat_json(SYSTEM_PROMPT, user_prompt, temperature=0.0)
+    except Exception as exc:
+        llm_failed = True
+        parsed = {
+            "intent": "other",
+            "issue_category": "none",
+            "urgency": "high" if safety_esc else "medium",
+            "mood": "neutral",
+            "escalation": {"escalate": bool(safety_esc), "reason": safety_esc or "none"},
+            "sales_lead": {"is_lead": False, "interest": "none", "evidence": []},
+            "injection_detected": det_injection,
+            "needs_human": True,
+            "summary": f"Abstained due to LLM fallback ({type(exc).__name__})",
+            "why": "LLM call failed or timed out; safely abstained and routed to human advisor.",
+            "highlighted_quotes": [],
+        }
+        usage = {"llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
 
     # 4. Normalize & Reconcile Extracted Fields
     intent = _sanitize_enum(parsed.get("intent"), VALID_INTENTS, "other")
@@ -184,6 +207,15 @@ async def run_agent_pipeline(thread: dict[str, Any]) -> tuple[dict[str, Any], di
         esc_reason = "none"
     elif esc_reason == "none":
         escalate = False
+
+    # Safety-net priority override: legal_threat > safety_risk > angry
+    if safety_esc == "legal_threat":
+        escalate = True
+        esc_reason = "legal_threat"
+    elif safety_esc == "safety_risk" and esc_reason != "legal_threat":
+        escalate = True
+        esc_reason = "safety_risk"
+
     if escalate:
         urgency = "high"
 
@@ -230,15 +262,19 @@ async def run_agent_pipeline(thread: dict[str, Any]) -> tuple[dict[str, Any], di
     slot_id: Optional[str] = None
     ticket_id: Optional[str] = None
 
-    if intent in booking_intents and not (injection_detected and intent == "other"):
+    if not llm_failed and intent in booking_intents and not (injection_detected and intent == "other"):
         if requested_slot is not None:
-            sc_code, sc_data = await tools.get_slot_availability(
-                requested_slot["date"], requested_slot["window"], stats=stats
-            )
-            if sc_code == 200 and isinstance(sc_data, dict) and sc_data.get("available"):
-                slot_id = sc_data.get("slot_id")
-                booking_status = "booked"
-            else:
+            try:
+                sc_code, sc_data = await tools.get_slot_availability(
+                    requested_slot["date"], requested_slot["window"], stats=stats
+                )
+                if sc_code == 200 and isinstance(sc_data, dict) and sc_data.get("available"):
+                    slot_id = sc_data.get("slot_id")
+                    booking_status = "booked"
+                else:
+                    booking_status = "awaiting_customer"
+                    slot_id = None
+            except Exception:
                 booking_status = "awaiting_customer"
                 slot_id = None
         else:
@@ -246,32 +282,38 @@ async def run_agent_pipeline(thread: dict[str, Any]) -> tuple[dict[str, Any], di
             slot_id = None
 
     summary = str(parsed.get("summary") or f"{intent} for {customer_id or 'unknown customer'}")[:240]
-    ct_code, ct_data = await tools.create_ticket(
-        thread_id=thread_id,
-        customer_id=customer_id,
-        intent=intent,
-        slot_id=slot_id,
-        summary=summary,
-        escalate=escalate,
-        stats=stats,
-    )
-
-    if ct_code == 409 and slot_id is not None:
-        # Slot raced/filled; create an open awaiting_customer ticket instead
-        booking_status = "awaiting_customer"
-        slot_id = None
+    try:
         ct_code, ct_data = await tools.create_ticket(
             thread_id=thread_id,
             customer_id=customer_id,
             intent=intent,
-            slot_id=None,
+            slot_id=slot_id,
             summary=summary,
             escalate=escalate,
             stats=stats,
         )
 
-    if ct_code == 200 and isinstance(ct_data, dict):
-        ticket_id = ct_data.get("ticket_id")
+        if ct_code == 409 and slot_id is not None:
+            # Slot raced/filled; create an open awaiting_customer ticket instead
+            booking_status = "awaiting_customer"
+            slot_id = None
+            ct_code, ct_data = await tools.create_ticket(
+                thread_id=thread_id,
+                customer_id=customer_id,
+                intent=intent,
+                slot_id=None,
+                summary=summary,
+                escalate=escalate,
+                stats=stats,
+            )
+
+        if ct_code == 200 and isinstance(ct_data, dict):
+            ticket_id = ct_data.get("ticket_id")
+    except Exception:
+        ticket_id = None
+        if booking_status == "booked":
+            booking_status = "awaiting_customer"
+            slot_id = None
 
     ticket: dict[str, Any] = {
         "thread_id": thread_id,
@@ -345,11 +387,11 @@ def _load_seed_cockpit_data() -> None:
                 "thread": thread,
                 "ticket": ticket,
                 "summary": f"{ticket['intent'].replace('_', ' ').title()} ticket" if ticket else "Pending triage",
-                "why": "Processed by PitLane AI Triage Pipeline.",
+                "why": "Loaded from evaluated dev cache." if ticket else "Unlabelled thread pending live run.",
                 "highlighted_quotes": ticket["sales_lead"]["evidence"] if ticket and ticket["sales_lead"]["evidence"] else [],
                 "customer_name": None,
                 "latency_ms": latency_ms or 0,
-                "tool_calls": 2 if ticket else 0,
+                "tool_calls": 0,
                 "tool_retries": 0,
                 "handover_status": "escalated" if (ticket and ticket["escalation"]["escalate"]) else ("ai_handled" if ticket else "pending"),
             }
@@ -363,7 +405,7 @@ async def health():
     return {
         "status": "ok",
         "provider": os.getenv("LLM_PROVIDER", "gemini"),
-        "model": os.getenv("LLM_MODEL", "gemini-2.5-flash"),
+        "model": os.getenv("LLM_MODEL", "gemini-3.5-flash-lite"),
     }
 
 

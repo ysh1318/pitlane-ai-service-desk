@@ -838,6 +838,11 @@ export function Cockpit({ onBackToLanding }: CockpitProps) {
                       </dd>
                     </div>
                   </dl>
+                  {(t.booking.slot_id === 'DEMO_SLOT' || t.booking.ticket_id?.startsWith('T_LIVE_')) && (
+                    <div className="mt-2 text-[11px] font-mono text-amber-800 bg-amber-50 border border-amber-200/80 rounded px-2.5 py-1.5">
+                      Stateless Live Demo Preview (Cloudflare Worker LLM inference only; no live mock-tools CRM DB).
+                    </div>
+                  )}
                 </div>
 
                 {/* Section 4: Slot & Booking Ledger */}
@@ -881,6 +886,11 @@ export function Cockpit({ onBackToLanding }: CockpitProps) {
                       <dd className="text-slate-950 mt-0.5">{t.needs_human ? 'Yes' : 'No'}</dd>
                     </div>
                   </dl>
+                  {(t.booking.slot_id === 'DEMO_SLOT' || t.booking.ticket_id?.startsWith('T_LIVE_')) && (
+                    <div className="mt-2 text-[11px] font-mono text-amber-800 bg-amber-50 border border-amber-200/80 rounded px-2.5 py-1.5">
+                      Stateless Live Demo Preview (Cloudflare Worker LLM inference only; no live mock-tools CRM DB).
+                    </div>
+                  )}
                 </div>
 
                 {/* Section 5: Risk, Sales Lead & Security */}
@@ -920,6 +930,11 @@ export function Cockpit({ onBackToLanding }: CockpitProps) {
                       </dd>
                     </div>
                   </dl>
+                  {(t.booking.slot_id === 'DEMO_SLOT' || t.booking.ticket_id?.startsWith('T_LIVE_')) && (
+                    <div className="mt-2 text-[11px] font-mono text-amber-800 bg-amber-50 border border-amber-200/80 rounded px-2.5 py-1.5">
+                      Stateless Live Demo Preview (Cloudflare Worker LLM inference only; no live mock-tools CRM DB).
+                    </div>
+                  )}
                 </div>
 
                 {/* Section 6: Execution Metrics */}
